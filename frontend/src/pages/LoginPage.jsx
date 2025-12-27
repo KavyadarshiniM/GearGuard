@@ -38,8 +38,8 @@ function LoginPage({ onLogin }) {
         });
 
         if (response.data.success) {
-          // For demo purposes, create a token
-          const token = 'demo-jwt-token-' + Date.now();
+          // Create a token
+          const token = 'user-jwt-token-' + Date.now();
           onLogin(token, response.data.user);
         } else {
           setError(response.data.message || 'Login failed');
@@ -73,15 +73,6 @@ function LoginPage({ onLogin }) {
     } finally {
       setLoading(false);
     }
-  };
-
-  const handleDemoLogin = (demoEmail, demoPassword, demoName) => {
-    setFormData({
-      name: demoName,
-      email: demoEmail,
-      password: demoPassword,
-      role: 'admin'
-    });
   };
 
   return (
@@ -168,31 +159,30 @@ function LoginPage({ onLogin }) {
             {loading ? 'Processing...' : (isLogin ? 'Login' : 'Register')}
           </button>
 
-          <div className="demo-logins">
-            <p>Demo Accounts (Click to auto-fill):</p>
-            <div className="demo-buttons">
-              <button 
-                type="button" 
-                className="demo-btn admin"
-                onClick={() => handleDemoLogin('admin@gear.com', 'admin123', 'Admin User')}
-              >
-                Admin
-              </button>
-              <button 
-                type="button" 
-                className="demo-btn manager"
-                onClick={() => handleDemoLogin('sarah@gear.com', 'manager123', 'Sarah Manager')}
-              >
-                Manager
-              </button>
-              <button 
-                type="button" 
-                className="demo-btn technician"
-                onClick={() => handleDemoLogin('john@gear.com', 'tech123', 'John Technician')}
-              >
-                Technician
-              </button>
-            </div>
+          <div className="form-footer">
+            {isLogin ? (
+              <p>
+                Don't have an account? 
+                <button 
+                  type="button" 
+                  onClick={() => setIsLogin(false)}
+                  className="link-btn"
+                >
+                  Register here
+                </button>
+              </p>
+            ) : (
+              <p>
+                Already have an account? 
+                <button 
+                  type="button" 
+                  onClick={() => setIsLogin(true)}
+                  className="link-btn"
+                >
+                  Login here
+                </button>
+              </p>
+            )}
           </div>
         </form>
       </div>
